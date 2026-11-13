@@ -51,7 +51,7 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            {lang === 'fr' ? 'Photo à venir' : lang === 'es' ? 'Foto próximamente' : 'Photo coming soon'}
+            <img src="/about/marina.jpg" alt="Marina Nowicki" loading="lazy" />
           </motion.div>
 
           <motion.div

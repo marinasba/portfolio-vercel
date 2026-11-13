@@ -22,6 +22,15 @@
   justify-content: center;
   color: var(--text);
   font-size: 0.9rem;
+  overflow: hidden;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 30%;
+  display: block;
 }
 
 .about-text h3 {
