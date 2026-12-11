@@ -1,9 +1,10 @@
 import { useState, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLang } from '../LanguageContext'
+import { HIDE_1REPAS1EURO } from '../data/hidden'
 import './Moodboard.css'
 
-const initialItems = [
+const allItems = [
   { id: 'interstellar', img: '/moodboard/interstellar.jpg', x: 8.3, y: 5.9, w: 100, rot: -2, anecdote: 'Mon film préféré.', anecdoteEn: 'My favourite movie.', anecdoteEs: 'Mi película favorita.' },
   { id: 'doudou', img: '/moodboard/doudou-removebg-preview.png', x: 17.2, y: 5.2, w: 160, rot: 2, anecdote: 'À mon grand âge je possède toujours mon doudou. C\'est un éléphant, il s\'appelle "Doudou éléphant". Ici on aime les choses simples.', anecdoteEn: 'At my age I still have my childhood plushie. It\'s an elephant named "Doudou éléphant". We keep things simple around here.', anecdoteEs: 'A mi edad todavía tengo mi peluche de la infancia. Es un elefante y se llama "Doudou éléphant". Aquí nos gustan las cosas simples.' },
   { id: 'musique', img: '/moodboard/sports.svg', x: 34.9, y: 6.1, w: 330, rot: -1, anecdote: 'Depuis enfant j\'ai essayé énormément de sports et d\'activités différentes mais comme je me lasse rapidement, je n\'ai persévéré dans aucun d\'eux...', anecdoteEn: 'Since childhood I\'ve tried tons of sports and activities, but since I get bored quickly, I never stuck with any of them...', anecdoteEs: 'Desde pequeña he probado un montón de deportes y actividades diferentes, pero como me aburro rápido, nunca he perseverado en ninguno...' },
@@ -33,6 +34,9 @@ const initialItems = [
   { id: 'spotify', img: '/moodboard/spotify.svg', x: 28.9, y: 55.1, w: 220, rot: 3, anecdote: 'Anecdote à venir...', anecdoteEn: 'Anecdote coming soon...', anecdoteEs: 'Anécdota próximamente...' },
   { id: 'windowsxp', img: '/moodboard/Windows_XP_SP2_boot_screen.png', x: 84.6, y: 69.9, w: 210, rot: -2, anecdote: 'Anecdote à venir...', anecdoteEn: 'Anecdote coming soon...', anecdoteEs: 'Anécdota próximamente...' },
 ]
+
+// Masquage temporaire 1repas1euro (voir src/data/hidden.ts)
+const initialItems = HIDE_1REPAS1EURO ? allItems.filter(i => i.id !== 'doberman') : allItems
 
 export default function Moodboard() {
   const { lang } = useLang()

@@ -1,3 +1,5 @@
+import { HIDE_1REPAS1EURO } from './hidden'
+
 export type Category = 'all' | 'mobile' | 'web' | 'design' | 'social' | 'notion'
 
 export interface Project {
@@ -44,7 +46,7 @@ export const categoriesEs: Record<Category, string> = {
   notion: 'Notion',
 }
 
-export const projectsFr: Project[] = [
+const allProjectsFr: Project[] = [
   // — Dév mobile —
   {
     slug: 'shine',
@@ -743,7 +745,7 @@ export const projectsFr: Project[] = [
   },
 ]
 
-export const projectsEn: Project[] = [
+const allProjectsEn: Project[] = [
   // — Mobile dev —
   {
     slug: 'shine',
@@ -1367,7 +1369,7 @@ export const projectsEn: Project[] = [
   },
 ]
 
-export const projectsEs: Project[] = [
+const allProjectsEs: Project[] = [
   // — Desarrollo móvil —
   {
     slug: 'shine',
@@ -1987,3 +1989,20 @@ export const projectsEs: Project[] = [
     category: 'notion',
   },
 ]
+
+// — Masquage temporaire 1repas1euro (voir src/data/hidden.ts) —
+const hidden1repas = (list: Project[]): Project[] =>
+  HIDE_1REPAS1EURO
+    ? list
+        .filter(p => p.slug !== '1repas1euro' && p.slug !== '1repas1euro-social')
+        .map(p => p.slug === 'musee-marina-nowicki'
+          ? { ...p, description: p.description
+              .replace("L'aventure 1repas1euro et l'atelier des outils", "L'atelier des outils")
+              .replace('The 1repas1euro adventure and the tool workshop', 'The tool workshop')
+              .replace('La aventura 1repas1euro y el taller de herramientas', 'El taller de herramientas') }
+          : p)
+    : list
+
+export const projectsFr = hidden1repas(allProjectsFr)
+export const projectsEn = hidden1repas(allProjectsEn)
+export const projectsEs = hidden1repas(allProjectsEs)
